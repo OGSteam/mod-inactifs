@@ -1,32 +1,27 @@
 <?php
 
 	if (!defined('IN_SPYOGAME')) die("Hacking attempt");
+	require_once(__DIR__."/include/fonctionSql.php");
 
-	global $db, $prefixe;
+	global $db;
     
      $value = array() ;
      $value = tab_recherche() ;
      
-	if(isset($pub_nbjours)) $nb_jour_inactif = $pub_nbjours;
+	if(isset($pub_nbjours)) $nb_jour_inactif = (int)$pub_nbjours;
 	else $nb_jour_inactif = 3;
 	$nb_jour_inactif_sec = $nb_jour_inactif * 24*60*60;
 
-	$request_ogspy_universe_inactif = "select distinct(lower(player)) from ".TABLE_UNIVERSE." where ".
-									"not(status like '%v%') ".
-									"and not (status like '%i%') ".
-									"and not (status like '%d%') ".
-                                    "and galaxy <= ".$value["g_max"]." and galaxy >= ".$value["g_min"]."  and system >= ".$value["s_min"]."  and system <= ".$value["s_max"]." ". 
-									"and not(player = '');";
-				
-	$result_ogspy_universe_inactif = $db->sql_query($request_ogspy_universe_inactif);
+	//joueurs actifs du secteur (requete dans include/fonctionSql.php)
+	$lignes_joueurs = inactifs_get_joueurs_actifs_secteur($value["g_min"], $value["g_max"], $value["s_min"], $value["s_max"]);
 
 	$tab_player = array();
 	$tab_point = array();
 	$tab_vaisseaux = array();
 	$index_tab = 0;
-	while(list($player)=$db->sql_fetch_row($result_ogspy_universe_inactif)){
-	
-		$r = galaxy_show_ranking_unique_player($player);
+	foreach($lignes_joueurs as $ligne_joueur){
+		list($player_id, $player) = $ligne_joueur;
+		$r = galaxy_show_ranking_unique_player((int)$player_id);
 		
 		if(empty($r)) $r[0] = "";
 		$mark = false;
@@ -48,7 +43,7 @@
 			//stocker la premiere date de l'iteration
 			if (!$mark)
 			{
-				$premiere_date = $madate;
+				$premiere_date = ($d != 0) ? $d : 0;
 				$mark = true;
 			}
 			//old point est plus recent vu que le premier classement parcouru est celui d'ajd
@@ -84,10 +79,8 @@
 		}
 		if( $joueur_absent )
 		{
-			//on regarde la colo la plus recente à jour
-			$status = "select status from ".TABLE_UNIVERSE." where player like '$player' order by last_update desc limit 1";
-			$result_status = $db->sql_query($status);
-			list($status)=$db->sql_fetch_row($result_status);
+			//statut courant du joueur (porte par ogspy_game_player depuis OGSpy 4.0.x)
+			$status = inactifs_get_status_joueur($player_id);
 			//si il n'est pas en mv
 			if(substr_count($status, 'v') == 0)
 			{
@@ -123,7 +116,7 @@
 
 	//en reglant à 0 ou 1 ce mod s apparente à un top flop journalier";
 	echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
-	echo "<tr><td>".help("joueur_absent_nbjours")." Choix du nombre de jours : </td>";
+	echo "<tr><td>".help("joueur_absent_nbjours", $help["joueur_absent_nbjours"])." Choix du nombre de jours : </td>";
 		for($i=0; $i<11; $i++)
 		{
 			if($i <> $nb_jour_inactif)
@@ -136,12 +129,12 @@
 	
 	$link ="index.php?action=".ACTION."&subaction=joueur_absent&nbjours=$nb_jour_inactif";
 	echo "<table cellpudding=0 cellspacing=0 border=1>";
-	echo "<tr><th><a href='".$link."&order_by=0&sens=1'><img src='".$prefixe."images/asc.png'></a>  Nom  <a href='".$link."&order_by=0&sens=2'><img src='".$prefixe."images/desc.png'></a></th>";
+	echo "<tr><th><a href='".$link."&order_by=0&sens=1'><img src='images/asc.png'></a>  Nom  <a href='".$link."&order_by=0&sens=2'><img src='images/desc.png'></a></th>";
 		if(UNITROUVE) echo "<th>War riders</th>";
 		
-	echo "<th><a href='".$link."&order_by=1&sens=1'><img src='".$prefixe."images/asc.png'></a>  Points  <a href='".$link."&order_by=1&sens=2'><img src='".$prefixe."images/desc.png'></a></th>
-		  <th><a href='".$link."&order_by=2&sens=1'><img src='".$prefixe."images/asc.png'></a>  Militaire  <a href='".$link."&order_by=2&sens=2'><img src='".$prefixe."images/desc.png'></a></th>
-		  <th><a href='".$link."&order_by=3&sens=1'><img src='".$prefixe."images/asc.png'></a>  Progression  ".help("joueur_absent_progression")."<a href='".$link."&order_by=3&sens=2'><img src='".$prefixe."images/desc.png'></a></th>
+	echo "<th><a href='".$link."&order_by=1&sens=1'><img src='images/asc.png'></a>  Points  <a href='".$link."&order_by=1&sens=2'><img src='images/desc.png'></a></th>
+		  <th><a href='".$link."&order_by=2&sens=1'><img src='images/asc.png'></a>  Militaire  <a href='".$link."&order_by=2&sens=2'><img src='images/desc.png'></a></th>
+		  <th><a href='".$link."&order_by=3&sens=1'><img src='images/asc.png'></a>  Progression  ".help("joueur_absent_progression", $help["joueur_absent_progression"])."<a href='".$link."&order_by=3&sens=2'><img src='images/desc.png'></a></th>
 		</tr>";
 		
 	if(count($tabAlgo) > 0)
@@ -151,8 +144,8 @@
 			if(strlen($tabAlgo[0][$k]) > 2 )
 			{
 				echo "<tr>";
-				echo "<td><a href='".SEARCH.$tabAlgo[0][$k]."&strict=on'>".$tabAlgo[0][$k]."</a></td>";
-				if(UNITROUVE) echo "<td><a href='".WARRIDERS.$tabAlgo[0][$k]."'>".$tabAlgo[0][$k]."</a></td>";
+				echo "<td><a href='".SEARCH.urlencode($tabAlgo[0][$k])."&strict=on'>".htmlentities($tabAlgo[0][$k])."</a></td>";
+				if(UNITROUVE) echo "<td><a href='".WARRIDERS.urlencode($tabAlgo[0][$k])."'>".htmlentities($tabAlgo[0][$k])."</a></td>";
 				echo "<td style='text-align:right;'>".$tabAlgo[1][$k]."</td>";
 				echo "<td style='text-align:right;'>".$tabAlgo[2][$k]."</td>";
 				echo ($tabAlgo[3][$k] == 0) ? "<td style='text-align:right;'>0</td>" : "<td style='color:red;text-align:right;'>".$tabAlgo[3][$k]."</td>";

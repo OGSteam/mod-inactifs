@@ -1,6 +1,7 @@
 <?php
 
 	if (!defined('IN_SPYOGAME')) die("Hacking attempt");
+	require_once(__DIR__."/include/fonctionSql.php");
 	
 	global $db , $table_prefix ;
 
@@ -18,24 +19,14 @@
      $value = tab_recherche() ;
      
 	
-	$request_ogspy_universe_inactif = "SELECT galaxy,system,row,lower(player)
-										FROM ". TABLE_UNIVERSE ."
-										where (status = 'i') and galaxy <= ".$value["g_max"]." and galaxy >= ".$value["g_min"]."  and system >= ".$value["s_min"]."  and system <= ".$value["s_max"]."  
-										and CONCAT(`galaxy`,':',`system`,':',`row`) not in
-										(select coordinates from ". TABLE_PARSEDSPY ." where dateRE > ".since($value["since"])." )";
-	if( $order_by == 1 && $sens == 1)	$request_ogspy_universe_inactif .= "order by galaxy desc, system desc, row desc;";
-	if( $order_by == 1 && $sens == 2)	$request_ogspy_universe_inactif .= "order by galaxy asc, system asc, row asc;";
-	//	var_dump($request_ogspy_universe_inactif);		
-	$result_ogspy_universe_inactif = $db->sql_query($request_ogspy_universe_inactif);
-	
+	//planetes inactives non sondees du secteur (requete dans include/fonctionSql.php)
+	$lignes_planetes = inactifs_get_planetes_inactives_non_sondees($value["g_min"], $value["g_max"], $value["s_min"], $value["s_max"], since($value["since"]), $order_by, $sens);
 	$tab_player = array();
 	$index_tab = 0;
 	$ttttttttt = time();
-	while(list($galaxy,$system,$row,$player)=$db->sql_fetch_row($result_ogspy_universe_inactif)){
-	
-		$request_ogspy_inactif = "select inactivite_date from ".$table_prefix."inactivite where inactivite_nom like '$player' limit 1";
-		$result_ogspy_inactif = $db->sql_query($request_ogspy_inactif);
-		list($inactivite_date) = $db->sql_fetch_row( $result_ogspy_inactif );
+	foreach($lignes_planetes as $ligne_planete){
+		list($galaxy,$system,$row,$player_id,$player) = $ligne_planete;
+		$inactivite_date = inactifs_get_date_inactivite_joueur($player, $player_id);
 		if($inactivite_date > 0)
 		{
 			$dif = $ttttttttt - $inactivite_date;
@@ -71,7 +62,7 @@
     echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
 	echo "<tr><th><a href='".$link."&order_by=0&sens=1'><img src='images/asc.png'></a>  Nom  <a href='".$link."&order_by=0&sens=2'><img src='images/desc.png'></a></th>
 		       <th><a href='".$link."&order_by=1&sens=1'><img src='images/asc.png'></a>  Coord  <a href='".$link."&order_by=1&sens=2'><img src='images/desc.png'></a></th>
-			  <th><a href='".$link."&order_by=2&sens=1'><img src='images/asc.png'></a>  nb jours  ".help("inactif_nbjours")."<a href='".$link."&order_by=2&sens=2'><img src='images/desc.png'></a></th>
+			  <th><a href='".$link."&order_by=2&sens=1'><img src='images/asc.png'></a>  nb jours  ".help("inactif_nbjours", $help["inactif_nbjours"])."<a href='".$link."&order_by=2&sens=2'><img src='images/desc.png'></a></th>
 		</tr>";
 	if(count($tabAlgo) > 0)
 	{
@@ -80,7 +71,7 @@
 				if(strlen($tabAlgo[0][$k]) > 2 )
 				{
 					echo "<tr>";
-					echo "<td><a href='".SEARCH.$tabAlgo[0][$k]."&strict=on'>".$tabAlgo[0][$k]."</a></td>";
+					echo "<td><a href='".SEARCH.urlencode($tabAlgo[0][$k])."&strict=on'>".htmlentities($tabAlgo[0][$k])."</a></td>";
 					echo "<td style='text-align:right;'>".$tabAlgo[1][$k]."</td>";
 					echo "<td style='text-align:right;'>".$tabAlgo[2][$k]."</td>";
 					echo "</tr>";
