@@ -53,7 +53,7 @@
 	}
 	//---------------------------------------
 
-	echo $value["html"];
+	require_once("mod/inactifs/view/recherche.php");
 	echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
 	$link ="index.php?action=".ACTION."&subaction=analyseMI&since=".$value["since"]."&g_max=".$value["g_max"]."&g_min=".$value["g_min"]."&s_max=".$value["s_max"]."&s_min=".$value["s_min"]."";
 

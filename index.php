@@ -18,7 +18,7 @@
 	}
     // retourn le tableau de recherche utilisable sur toutes les pages
     function tab_recherche(){
-        global $pub_g_max , $pub_g_min , $pub_s_min , $pub_s_max ,$server_config , $pub_subaction , $pub_since ,$pub_action;
+        global $pub_g_max , $pub_g_min , $pub_s_min , $pub_s_max ,$server_config , $pub_since;
     
     if(isset($pub_g_max)) $g_max = (int)$pub_g_max;
 	else $g_max = $server_config['num_of_galaxies']; 
@@ -31,33 +31,7 @@
 	if(isset($pub_since)) $since = (int)$pub_since;
 	else $since = 30;
    
-	$retour = '';
-    $retour .= ' <table width="100%">';
-    $retour .= '<form method="POST" action="index.php?action='.$pub_action.'&subaction='.$pub_subaction.'">';
-    $retour .= '<input type="hidden" name="t" value="t">';
-    $retour .= '<tbody><tr>';
-    $retour .= '<td class="c_recherche" colspan="4">Recherche Secteur</td>';
-    $retour .= '</tr>';
-    $retour .= '<tr><th colspan="2"></th><th>Minimum</th><th>Maximum</th></tr><tr><th>&nbsp;</th>';
-    $retour .= '<th>Galaxie</th>';
-    $retour .= '<th><input name="g_min" type="text" maxlength="2" size="3" value="'.$g_min.'"></th>';
-    $retour .= '<th><input name="g_max" type="text" maxlength="2" size="3" value="'.$g_max.'"></th>';
-    $retour .= '</tr>';
-    $retour .= '<tr>';
-    $retour .= '<th>&nbsp;</th>';
-    $retour .= '<th>Syst&egrave;me solaire</th>';
-    $retour .= '<th><input name="s_min" type="text" maxlength="3" size="3" value="'.$s_min.'"></th>';
-    $retour .= '<th><input name="s_max" type="text" maxlength="3" size="3" value="'.$s_max.'"></th>';
-    $retour .= '</tr>';
-    $retour .= '<th>Non scann&eacute; depuis</th>';
-    $retour .= '<th><input name="since" type="text" maxlength="3" size="3" value="'.$since.'"> jour(s)</th>';
-    $retour .= '<th> </th><th> </th>';
-    $retour .= '</tr>';
-    $retour .= '';
-    $retour .= '<tr><th colspan="4"><input type="submit" value="Chercher"></th>		</tr></tbody></form></table><br />';
-  
    $tab_retour = array();
-   $tab_retour["html"]=$retour;
    $tab_retour["g_max"]=$g_max;
    $tab_retour["g_min"]=$g_min;
    $tab_retour["s_max"]=$s_max;

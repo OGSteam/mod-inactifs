@@ -109,7 +109,7 @@
 	//---------------------------------------
 	
     
-      echo $value["html"];
+      require_once("mod/inactifs/view/recherche.php");
       
       
 	$link ="index.php?action=".ACTION."&subaction=joueur_absent&order_by=$order_by&sens=$sens";

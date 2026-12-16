@@ -54,7 +54,7 @@
 	}
 	//---------------------------------------
 
-     echo $value["html"];
+     require_once("mod/inactifs/view/recherche.php");
 
      
 	$link ="index.php?action=".ACTION."&subaction=non_sonde&since=".$value["since"]."&g_max=".$value["g_max"]."&g_min=".$value["g_min"]."&s_max=".$value["s_max"]."&s_min=".$value["s_min"]."";
