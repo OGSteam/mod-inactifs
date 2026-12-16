@@ -3,9 +3,7 @@
 	if (!defined('IN_SPYOGAME')) die("Hacking attempt");
 	require_once(__DIR__."/include/fonctionSql.php");
 
-	global $db;
     
-     $value = array() ;
      $value = tab_recherche() ;
      
 	if(isset($pub_nbjours)) $nb_jour_inactif = (int)$pub_nbjours;

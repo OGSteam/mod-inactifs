@@ -1,6 +1,9 @@
 <?php global $menuInactifs; ?>
 <?php global $pub_subaction; ?>
 <?php $classTag = ""; ?>
+<?php
+if (!defined('IN_SPYOGAME')) die("Hacking attempt");
+?>
 
 <?php
 

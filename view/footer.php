@@ -4,6 +4,6 @@
 
 
 	<div class="ogspy-mod-footer">
-	    <p>analyseI v<?php echo inactifs_get_version_mod();?></B> - benneb&copy;2010</p>
+	    <p>analyseI v<?php echo inactifs_get_version_mod();?> - benneb&copy;2010</p>
 	</div>
 

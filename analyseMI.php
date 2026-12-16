@@ -3,10 +3,8 @@
 	if (!defined('IN_SPYOGAME')) die("Hacking attempt");
 	require_once(__DIR__."/include/fonctionSql.php");
 
-	global $db;
     
     
-     $value = array() ;
      $value = tab_recherche() ;
 
 	$lignes_analyse = inactifs_get_analyse_mines($value["g_min"], $value["g_max"], $value["s_min"], $value["s_max"], since($value["since"]));

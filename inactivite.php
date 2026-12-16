@@ -3,8 +3,6 @@
 	if (!defined('IN_SPYOGAME')) die("Hacking attempt");
 	require_once(__DIR__."/include/fonctionSql.php");
 
-	global $db,$table_prefix;
-	$nom_table= $table_prefix."inactivite";
 	//**********************************************************************************************************
 	//on recupere la liste des inactifs de la table pour enlever les joueurs qui ne jouent plus, ou qui ne sont plus inactif
 	//**********************************************************************************************************

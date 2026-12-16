@@ -3,7 +3,6 @@
 	if (!defined('IN_SPYOGAME')) die("Hacking attempt");
 	require_once(__DIR__."/include/fonctionSql.php");
 	
-	global $db , $table_prefix ;
 
      // global $pub_ , $pub_g_min , $pub_s_min , $pub_s_max ,$server_config , $pub_subaction , $pub_action;
      
@@ -15,7 +14,6 @@
     
     
     
-     $value = array() ;
      $value = tab_recherche() ;
      
 	
