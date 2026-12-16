@@ -52,11 +52,10 @@
 	//---------------------------------------
 
 	require_once("mod/inactifs/view/recherche.php");
-	echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
+	echo "<div class=\"og-table-wrapper\"><table class=\"og-table og-full-table\"><thead>";
 	$link ="index.php?action=".ACTION."&subaction=analyseMI&since=".$value["since"]."&g_max=".$value["g_max"]."&g_min=".$value["g_min"]."&s_max=".$value["s_max"]."&s_min=".$value["s_min"]."";
 
 	echo "<tr><th><a href='".$link."&order_by=0&sens=1'><img src='images/asc.png'></a>  Nom  <a href='".$link."&order_by=0&sens=2'><img src='images/desc.png'></a></th>";
-		if(UNITROUVE)	echo "<th>War riders</th>";
 		echo "<th><a href='".$link."&order_by=1&sens=1'><img src='images/asc.png'></a>  Coord ".help("analyseMI_ouvrir_re", $help["analyseMI_ouvrir_re"])." <a href='".$link."&order_by=1&sens=2'><img src='images/desc.png'></a></th>
 			  <th><a href='".$link."&order_by=2&sens=1'><img src='images/asc.png'></a>  M  <a href='".$link."&order_by=2&sens=2'><img src='images/desc.png'></a></th>
 			  <th><a href='".$link."&order_by=3&sens=1'><img src='images/asc.png'></a>  C  <a href='".$link."&order_by=3&sens=2'><img src='images/desc.png'></a></th>
@@ -68,7 +67,7 @@
 			  <th><a href='".$link."&order_by=9&sens=1'><img src='images/asc.png'></a>  Total  ".help("analyseMI_ress", $help["analyseMI_ress"])." <a href='".$link."&order_by=9&sens=2'><img src='images/desc.png'></a></th>
 			  <th><a href='".$link."&order_by=10&sens=1'><img src='images/asc.png'></a>  Total defense  ".help("analyseMI_unitdef", $help["analyseMI_unitdef"])." <a href='".$link."&order_by=10&sens=2'><img src='images/desc.png'></a></th>
 			  
-		</tr>";
+		</tr></thead><tbody>";
 		
 	if(count($tabAlgo) > 0)
 	{
@@ -77,22 +76,21 @@
 				$coords = explode(':',$tabAlgo[1][$k]);
 				echo "<tr>";
 				echo "<td><a href='".SEARCH.urlencode($tabAlgo[0][$k])."&strict=on'>".htmlentities($tabAlgo[0][$k])."</a></td>";
-				if(UNITROUVE)	echo "<td><a target=\"_blank\" href='".WARRIDERS.urlencode($tabAlgo[0][$k])."'>".htmlentities($tabAlgo[0][$k])."</a></td>";
 				//echo "<td><a href='index.php?action=show_reportspy&galaxy=".$coords[0]."&system=".$coords[1]."&row=".$coords[2]."'>".$tabAlgo[1][$k]."</a></td>";
 				echo "<td><a href=\"#\" onclick=\"window.open('index.php?action=show_reportspy&amp;galaxy=".$coords[0]."&amp;system=".$coords[1]."&amp;row=".$coords[2]."','_blank','width=640, height=480, toolbar=0, location=0, directories=0, status=0, scrollbars=1, resizable=1, copyhistory=0, menuBar=0');return(false)\">".$tabAlgo[1][$k]."</a></td>";
-                echo "<td style='text-align:center;'>".$tabAlgo[2][$k]."</td>";
-				echo "<td style='text-align:center;'>".$tabAlgo[3][$k]."</td>";
-				echo "<td style='text-align:center;'>".$tabAlgo[4][$k]."</td>";
-				echo "<td style='text-align:center;'>".$tabAlgo[5][$k]."</td>";
-				echo "<td style='text-align:center;'>".number_format($tabAlgo[6][$k],0, ',', '.') ."</td>";
-				echo "<td style='text-align:center;'>".number_format($tabAlgo[7][$k],0, ',', '.') ."</td>";
-				echo "<td style='text-align:center;'>".number_format($tabAlgo[8][$k],0, ',', '.') ."</td>";
-				echo "<td style='text-align:center;'>".number_format($tabAlgo[9][$k],0, ',', '.') ."</td>";
-				echo "<td style='text-align:center;'>".number_format($tabAlgo[10][$k],0, ',', '.') ."</td>";
+                echo "<td>".$tabAlgo[2][$k]."</td>";
+				echo "<td>".$tabAlgo[3][$k]."</td>";
+				echo "<td>".$tabAlgo[4][$k]."</td>";
+				echo "<td>".$tabAlgo[5][$k]."</td>";
+				echo "<td>".number_format($tabAlgo[6][$k],0, ',', '.') ."</td>";
+				echo "<td>".number_format($tabAlgo[7][$k],0, ',', '.') ."</td>";
+				echo "<td>".number_format($tabAlgo[8][$k],0, ',', '.') ."</td>";
+				echo "<td>".number_format($tabAlgo[9][$k],0, ',', '.') ."</td>";
+				echo "<td>".number_format($tabAlgo[10][$k],0, ',', '.') ."</td>";
 				echo "</tr>";
 		}
 	}
-	echo "</table>";
+	echo "</tbody></table></div>";
 
 
 

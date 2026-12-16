@@ -46,7 +46,7 @@ if (!defined('IN_SPYOGAME')) die("Hacking attempt");
                     <td class="tdvalue"></td>
                 </tr>
                 <tr>
-                    <td class="tdstat" colspan="3" style="text-align:center;">
+                    <td class="tdstat" colspan="3">
                         <input class="og-button" type="submit" value="Chercher">
                     </td>
                 </tr>

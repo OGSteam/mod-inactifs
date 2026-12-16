@@ -62,26 +62,7 @@
 	if ($mod_actif === false) die('Mod désactivé !');
 	list($active,$root) = $mod_actif;
 	
-	$uni_trouve = true;
-	global $server_config;
-	if(isset($server_config['xtense_universe']))
-	{
-		$url = $server_config['xtense_universe'];
-		if(strlen($url) >= 20)
-		{
-			if( strstr($url, "uni") != "") $uni = substr($url,10,strlen($url)-19);
-			else 			               $uni = substr($url,7,strlen($url)-16);
-			
-			define('WARRIDERS','http://www.war-riders.de/fr/'.$uni.'/details/player/');
-		}
-		else $uni_trouve = false;
-		
-	}
-	else $uni_trouve = false;
-		
 	define('ACTION','inactifs');
-	//define('UNITROUVE',false);
-	define('UNITROUVE',$uni_trouve);
 	define('SEARCH','index.php?action=search&type_search=player&string_search=');
 	define('FOLDER_ANALYSEI','mod/'.$root);
 	include(FOLDER_ANALYSEI."/help.php");

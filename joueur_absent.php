@@ -113,27 +113,26 @@
 	$link ="index.php?action=".ACTION."&subaction=joueur_absent&order_by=$order_by&sens=$sens";
 
 	//en reglant à 0 ou 1 ce mod s apparente à un top flop journalier";
-	echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
-	echo "<tr><td>".help("joueur_absent_nbjours", $help["joueur_absent_nbjours"])." Choix du nombre de jours : </td>";
+	echo "<table class=\"og-table og-little-table\"><thead><tr><th colspan=\"11\">";
+	echo help("joueur_absent_nbjours", $help["joueur_absent_nbjours"])." Choix du nombre de jours : </th></tr></thead><tbody><tr>";
 		for($i=0; $i<11; $i++)
 		{
 			if($i <> $nb_jour_inactif)
 				echo "<td><a href='".$link."&nbjours=$i'>$i</a></td>";
 			else
-				echo "<td><a style='color:red;' href='".$link."&nbjours=$i'>$i</a></td>";
+				echo "<td><a class='og-alert' href='".$link."&nbjours=$i'>$i</a></td>";
 		}
-	echo "</tr>";
+	echo "</tr></tbody>";
 	echo "</table>";
 	
 	$link ="index.php?action=".ACTION."&subaction=joueur_absent&nbjours=$nb_jour_inactif";
-	echo "<table cellpudding=0 cellspacing=0 border=1>";
+	echo "<table class=\"og-table og-little-table\"><thead>";
 	echo "<tr><th><a href='".$link."&order_by=0&sens=1'><img src='images/asc.png'></a>  Nom  <a href='".$link."&order_by=0&sens=2'><img src='images/desc.png'></a></th>";
-		if(UNITROUVE) echo "<th>War riders</th>";
 		
 	echo "<th><a href='".$link."&order_by=1&sens=1'><img src='images/asc.png'></a>  Points  <a href='".$link."&order_by=1&sens=2'><img src='images/desc.png'></a></th>
 		  <th><a href='".$link."&order_by=2&sens=1'><img src='images/asc.png'></a>  Militaire  <a href='".$link."&order_by=2&sens=2'><img src='images/desc.png'></a></th>
 		  <th><a href='".$link."&order_by=3&sens=1'><img src='images/asc.png'></a>  Progression  ".help("joueur_absent_progression", $help["joueur_absent_progression"])."<a href='".$link."&order_by=3&sens=2'><img src='images/desc.png'></a></th>
-		</tr>";
+		</tr></thead><tbody>";
 		
 	if(count($tabAlgo) > 0)
 	{
@@ -143,13 +142,12 @@
 			{
 				echo "<tr>";
 				echo "<td><a href='".SEARCH.urlencode($tabAlgo[0][$k])."&strict=on'>".htmlentities($tabAlgo[0][$k])."</a></td>";
-				if(UNITROUVE) echo "<td><a href='".WARRIDERS.urlencode($tabAlgo[0][$k])."'>".htmlentities($tabAlgo[0][$k])."</a></td>";
-				echo "<td style='text-align:right;'>".$tabAlgo[1][$k]."</td>";
-				echo "<td style='text-align:right;'>".$tabAlgo[2][$k]."</td>";
-				echo ($tabAlgo[3][$k] == 0) ? "<td style='text-align:right;'>0</td>" : "<td style='color:red;text-align:right;'>".$tabAlgo[3][$k]."</td>";
+				echo "<td>".$tabAlgo[1][$k]."</td>";
+				echo "<td>".$tabAlgo[2][$k]."</td>";
+				echo ($tabAlgo[3][$k] == 0) ? "<td>0</td>" : "<td class='og-alert'>".$tabAlgo[3][$k]."</td>";
 				echo "</tr>";
 			}
 		}
 	}
-	echo "</table>";
+	echo "</tbody></table>";
 		

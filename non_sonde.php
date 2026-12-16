@@ -57,11 +57,11 @@
      
 	$link ="index.php?action=".ACTION."&subaction=non_sonde&since=".$value["since"]."&g_max=".$value["g_max"]."&g_min=".$value["g_min"]."&s_max=".$value["s_max"]."&s_min=".$value["s_min"]."";
 	
-    echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
+    echo "<table class=\"og-table og-little-table\"><thead>";
 	echo "<tr><th><a href='".$link."&order_by=0&sens=1'><img src='images/asc.png'></a>  Nom  <a href='".$link."&order_by=0&sens=2'><img src='images/desc.png'></a></th>
 		       <th><a href='".$link."&order_by=1&sens=1'><img src='images/asc.png'></a>  Coord  <a href='".$link."&order_by=1&sens=2'><img src='images/desc.png'></a></th>
 			  <th><a href='".$link."&order_by=2&sens=1'><img src='images/asc.png'></a>  nb jours  ".help("inactif_nbjours", $help["inactif_nbjours"])."<a href='".$link."&order_by=2&sens=2'><img src='images/desc.png'></a></th>
-		</tr>";
+		</tr></thead><tbody>";
 	if(count($tabAlgo) > 0)
 	{
 		foreach ($a as $k => $v){
@@ -70,11 +70,11 @@
 				{
 					echo "<tr>";
 					echo "<td><a href='".SEARCH.urlencode($tabAlgo[0][$k])."&strict=on'>".htmlentities($tabAlgo[0][$k])."</a></td>";
-					echo "<td style='text-align:right;'>".$tabAlgo[1][$k]."</td>";
-					echo "<td style='text-align:right;'>".$tabAlgo[2][$k]."</td>";
+					echo "<td>".$tabAlgo[1][$k]."</td>";
+					echo "<td>".$tabAlgo[2][$k]."</td>";
 					echo "</tr>";
 				}
 		}
 	}
-	echo "</table>";
+	echo "</tbody></table>";
     	

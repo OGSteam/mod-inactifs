@@ -30,15 +30,15 @@
 	//***************************************
 	$lignes_inactivite = inactifs_get_liste_inactivite();
 	$ttttttttt = time();
-	echo "<table style=\"background-color: rgba(0,0,0,0.8);\" cellpudding=0 cellspacing=0 border=1>";
+	echo "<table class=\"og-table og-medium-table\">";
+	echo "<thead><tr>";
 	echo "<th>Nom</th>";
-	if(UNITROUVE) echo "<th>War riders</th>";
 	echo "<th>Général rank</th><th>Général point</th><th>Militaire rank</th><th>Militaire point</th><th>Date</th><th>nb jours ".help("inactif_nbjours", $help["inactif_nbjours"])."</th>";
+	echo "</tr></thead><tbody>";
 	foreach($lignes_inactivite as $ligne_inactivite){
 		list($index, $inactivite_player_id, $nom, $date_inactivite) = $ligne_inactivite;
 		$trouve = False;
 		$ligne = "<tr><td><a href='".SEARCH.urlencode($nom)."&strict=on'>".htmlentities($nom)."</a></td>";
-		if(UNITROUVE) $ligne .="<td><a href='".WARRIDERS.urlencode($nom)."'>".htmlentities($nom)."</a></td>";
 		$inactivite_player_id = (int)$inactivite_player_id;
 		if($inactivite_player_id == 0) $inactivite_player_id = inactifs_get_id_joueur($nom);
 		$individual_ranking = ($inactivite_player_id > 0) ? galaxy_show_ranking_unique_player($inactivite_player_id) : array();
@@ -57,8 +57,8 @@
 		}
 		if(!$trouve) $ligne.="<td></td><td></td><td></td><td></td>";
 		$dif = $ttttttttt - $date_inactivite;
-		$ligne .="<td>".date("d M Y", $date_inactivite)." &agrave; ".date("H", $date_inactivite)."h</td><td style='text-align:right;'>".(round($dif/(3600*24),1))."</td></tr>";
+		$ligne .="<td>".date("d M Y", $date_inactivite)." &agrave; ".date("H", $date_inactivite)."h</td><td>".(round($dif/(3600*24),1))."</td></tr>";
 		echo $ligne;
 	}
-	echo "</table>"; 
+	echo "</tbody></table>";
 
