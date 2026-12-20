@@ -33,14 +33,15 @@ function inactifs_get_mod_actif() {
 function inactifs_get_joueurs_actifs_secteur($g_min, $g_max, $s_min, $s_max) {
 	global $db;
 	$request = "select distinct gp.`id`, gp.`name` from ".
-							TABLE_USER_BUILDING." ao, ".TABLE_GAME_PLAYER." gp ".
-							"where ao.`player_id` = gp.`id` ".
-							"and ao.`type` = 'planet' ".
+							TABLE_USER_BUILDING." ao ".
+							"inner join ".TABLE_GAME_POSITION." pos on pos.`id` = ao.`position_id` ".
+							"inner join ".TABLE_GAME_PLAYER." gp on gp.`id` = ao.`player_id` ".
+							"where ao.`type` = 'planet' ".
 							"and lower(gp.`status`) not like '%v%' ".
 							"and lower(gp.`status`) not like '%i%' ".
 							"and lower(gp.`status`) not like '%d%' ".
-							"and ao.`galaxy` <= ".(int)$g_max." and ao.`galaxy` >= ".(int)$g_min.
-							"  and ao.`system` >= ".(int)$s_min."  and ao.`system` <= ".(int)$s_max;
+							"and pos.`galaxy` <= ".(int)$g_max." and pos.`galaxy` >= ".(int)$g_min.
+							"  and pos.`system` >= ".(int)$s_min."  and pos.`system` <= ".(int)$s_max;
 	$result = $db->sql_query($request);
 	$lignes = array();
 	while ($ligne = $db->sql_fetch_row($result)) {
@@ -158,14 +159,15 @@ function inactifs_select_totaldef() {
 }
 function inactifs_get_analyse_mines($g_min, $g_max, $s_min, $s_max, $dateRE_limit) {
 	global $db;
-	$request = "SELECT CONCAT(ao.`galaxy`,':',ao.`system`,':',ao.`row`), spy.`dateRE`, spy.`energie`, spy.`M`, spy.`C`, spy.`D`, gp.`name` , spy.`metal` , spy.`crystal` , spy.`deuterium` ".inactifs_select_totaldef().
+	$request = "SELECT CONCAT(pos.`galaxy`,':',pos.`system`,':',pos.`row`), spy.`dateRE`, spy.`energie`, spy.`M`, spy.`C`, spy.`D`, gp.`name` , spy.`metal` , spy.`crystal` , spy.`deuterium` ".inactifs_select_totaldef().
 							" FROM ".TABLE_PARSEDSPY." spy".
 							" INNER JOIN ".TABLE_USER_BUILDING." ao ON ao.`id` = spy.`astro_object_id`".
+							" INNER JOIN ".TABLE_GAME_POSITION." pos ON pos.`id` = ao.`position_id`".
 							" INNER JOIN ".TABLE_GAME_PLAYER." gp ON gp.`id` = ao.`player_id`".
 							" where ao.`type` = 'planet'".
 							" and lower(gp.`status`) like '%i%' and lower(gp.`status`) not like '%v%'".
-							" and ao.`galaxy` <= ".(int)$g_max." and ao.`galaxy` >= ".(int)$g_min.
-							"  and ao.`system` >= ".(int)$s_min."  and ao.`system` <= ".(int)$s_max.
+							" and pos.`galaxy` <= ".(int)$g_max." and pos.`galaxy` >= ".(int)$g_min.
+							"  and pos.`system` >= ".(int)$s_min."  and pos.`system` <= ".(int)$s_max.
 							" and spy.`dateRE` > ".(int)$dateRE_limit.
 							" and spy.`M` > 1".
 							" and spy.`id` = (select max(s2.`id`) from ".TABLE_PARSEDSPY." s2 where s2.`astro_object_id` = spy.`astro_object_id`)";
@@ -179,17 +181,18 @@ function inactifs_get_analyse_mines($g_min, $g_max, $s_min, $s_max, $dateRE_limi
 
 function inactifs_get_planetes_inactives_non_sondees($g_min, $g_max, $s_min, $s_max, $dateRE_limit, $order_by, $sens) {
 	global $db;
-	$request = "SELECT ao.`galaxy`, ao.`system`, ao.`row`, gp.`id`, gp.`name`".
+	$request = "SELECT pos.`galaxy`, pos.`system`, pos.`row`, gp.`id`, gp.`name`".
 							" FROM ".TABLE_USER_BUILDING." ao".
+							" INNER JOIN ".TABLE_GAME_POSITION." pos ON pos.`id` = ao.`position_id`".
 							" INNER JOIN ".TABLE_GAME_PLAYER." gp ON gp.`id` = ao.`player_id`".
 							" where ao.`type` = 'planet'".
 							" and lower(gp.`status`) like '%i%' and lower(gp.`status`) not like '%v%'".
-							" and ao.`galaxy` <= ".(int)$g_max." and ao.`galaxy` >= ".(int)$g_min.
-							"  and ao.`system` >= ".(int)$s_min."  and ao.`system` <= ".(int)$s_max.
+							" and pos.`galaxy` <= ".(int)$g_max." and pos.`galaxy` >= ".(int)$g_min.
+							"  and pos.`system` >= ".(int)$s_min."  and pos.`system` <= ".(int)$s_max.
 							" and ao.`id` not in".
 							" (select `astro_object_id` from ".TABLE_PARSEDSPY." spy where spy.`dateRE` > ".(int)$dateRE_limit." )";
-	if( (int)$order_by == 1 && (int)$sens == 1)	$request .= "order by ao.`galaxy` desc, ao.`system` desc, ao.`row` desc;";
-	if( (int)$order_by == 1 && (int)$sens == 2)	$request .= "order by ao.`galaxy` asc, ao.`system` asc, ao.`row` asc;";
+	if( (int)$order_by == 1 && (int)$sens == 1)	$request .= "order by pos.`galaxy` desc, pos.`system` desc, pos.`row` desc;";
+	if( (int)$order_by == 1 && (int)$sens == 2)	$request .= "order by pos.`galaxy` asc, pos.`system` asc, pos.`row` asc;";
 	$result = $db->sql_query($request);
 	$lignes = array();
 	while ($ligne = $db->sql_fetch_row($result)) {
